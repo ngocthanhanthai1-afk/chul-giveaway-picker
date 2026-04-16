@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Giveaway Picker</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding-top: 60px;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+      text-align: center;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+      padding: 10px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🎉 Giveaway Picker</h2>
+
+  <p>Nhập danh sách (mỗi dòng 1 người):</p>
+  <textarea id="list"></textarea>
+
+  <button onclick="pick()">Pick Winner</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function pick() {
+  const text = document.getElementById("list").value;
+  const users = text.split("\n").filter(u => u.trim() !== "");
+
+  if (users.length === 0) {
+    alert("Nhập danh sách đi bro 😅");
+    return;
+  }
+
+  const winner = users[Math.floor(Math.random() * users.length)];
+  document.getElementById("result").innerText = "Winner: " + winner;
+}
+</script>
+
+</body>
+</html>
